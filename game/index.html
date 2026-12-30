@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Sheet — Curling Under the Northern Lights</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #071426; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  #game { width: min(1280px, 100vw); height: auto; display: block; touch-action: none; }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  #controls {
+    width: min(1280px, 100vw); box-sizing: border-box;
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+    padding: 12px 18px 16px; color: #dceef8;
+    background: linear-gradient(180deg, #0b2138, #071426);
+  }
+  .group { display: flex; gap: 6px; align-items: center; }
+  .group .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #8fc3dd; }
+  button {
+    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    color: #eaf5fb; background: #14334f; border: 1px solid #2c5a7d;
+    border-radius: 999px; padding: 7px 14px;
+  }
+  button:hover { background: #1b4568; }
+  button.active { background: #e4572e; border-color: #ff8a5c; color: #fff; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  #throwBtn { background: #1b9aaa; border-color: #35c4d4; color: #fff; padding: 8px 22px; }
+  #throwBtn:hover:not(:disabled) { background: #23b7c8; }
+  input[type="range"] { width: 190px; accent-color: #e4572e; }
+  #weightVal { font-weight: 800; min-width: 26px; text-align: center; }
+  #turnHint { flex-basis: 100%; font-size: 13px; color: #a9cfe2; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Aurora Sheet: a top-down curling game. Aim with the mouse, set weight and turn, throw with Enter, sweep with Space."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="controls">
+  <div class="group">
+    <span class="label">SHOT</span>
+    <button type="button" data-shot="draw">1 Draw</button>
+    <button type="button" data-shot="guard">2 Guard</button>
+    <button type="button" data-shot="takeout">3 Takeout</button>
+  </div>
+  <div class="group">
+    <span class="label">TURN</span>
+    <button type="button" id="spinLeft">Q ⟲ in-turn</button>
+    <button type="button" id="spinRight">E ⟳ out-turn</button>
+  </div>
+  <div class="group">
+    <span class="label">WEIGHT</span>
+    <input type="range" id="weight" min="20" max="100" value="60" aria-label="Shot weight">
+    <span id="weightVal">60</span>
+  </div>
+  <button type="button" id="throwBtn">Throw (Enter)</button>
+  <div class="group">
+    <button type="button" id="turboBtn">Turbo: off</button>
+    <button type="button" id="soundBtn">Sound: on</button>
+    <button type="button" id="restartBtn">Restart</button>
+  </div>
+  <div id="turnHint"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
